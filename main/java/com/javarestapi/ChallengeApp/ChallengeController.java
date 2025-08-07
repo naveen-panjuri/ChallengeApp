@@ -16,6 +16,7 @@ import java.util.List;
  * (e.g., a front-end application, a mobile app, or another service) expects to receive raw data in a format like JSON.
  */
 @RestController
+@RequestMapping("/challenges")
 public class ChallengeController {
 private ChallengeService challengeService;
 
@@ -34,7 +35,7 @@ private ChallengeService challengeService;
      * whenever a client sends an HTTP GET request to the specified URL path.
      * The path is provided as a parameter to the annotation.
      */
-    @GetMapping("/challenges")
+    @GetMapping
     public ResponseEntity<List<Challenge>> getChallengeList() {
         return new ResponseEntity<>(challengeService.getChallengeList(),HttpStatus.OK);
     }
@@ -61,7 +62,7 @@ private ChallengeService challengeService;
      * populates a Java object with the data.
      */
 
-    @PostMapping("/challenges")
+    @PostMapping
     public ResponseEntity<String> addChallenge(@RequestBody Challenge challenge){
        boolean isChallengeAdded=  challengeService.addChallenge(challenge);
         if(isChallengeAdded){
@@ -69,7 +70,7 @@ private ChallengeService challengeService;
         }
         return new ResponseEntity<>("Challenge not added....",HttpStatus.NOT_FOUND);
     }
-    @GetMapping("/challenges/{month}")
+    @GetMapping("/{month}")
     public ResponseEntity<Challenge> getChallenge(@PathVariable String month) {
 
         Challenge challenge= challengeService.getChallenge(month);
@@ -80,7 +81,7 @@ private ChallengeService challengeService;
 
     }
 
-    @PutMapping("/challenges/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<String> updateChallenge(@PathVariable Long id,@RequestBody Challenge updatedChallenge){
         boolean isChallengeUpdated =challengeService.updateChallene(id,updatedChallenge);
         if(isChallengeUpdated){
@@ -89,7 +90,7 @@ private ChallengeService challengeService;
         return new ResponseEntity<>("Challenge not updated....",HttpStatus.NOT_FOUND);
     }
 
-    @DeleteMapping("/challenges/{id}")
+    @DeleteMapping("/{id}")
 public ResponseEntity<String> deleteChallenge(@PathVariable Long id){
         boolean isChallengeDeleted=challengeService.deleteChallenge(id);
         if(isChallengeDeleted){
