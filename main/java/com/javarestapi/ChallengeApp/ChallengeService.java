@@ -35,4 +35,19 @@ public class ChallengeService {
         }
         return null;
     }
+
+    public boolean updateChallene(Long id, Challenge updatedChallenge) {
+        for(Challenge challenge:challengeList){
+            if(id.equals(challenge.getId())){
+                challenge.setMonth(updatedChallenge.getMonth());
+                challenge.setDescription(updatedChallenge.getDescription());
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean deleteChallenge(Long id) {
+       return challengeList.removeIf((challenge)->id.equals(challenge.getId()));
+    }
 }

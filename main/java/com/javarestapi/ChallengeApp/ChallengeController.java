@@ -80,6 +80,22 @@ private ChallengeService challengeService;
 
     }
 
+    @PutMapping("/challenges/{id}")
+    public ResponseEntity<String> updateChallenge(@PathVariable Long id,@RequestBody Challenge updatedChallenge){
+        boolean isChallengeUpdated =challengeService.updateChallene(id,updatedChallenge);
+        if(isChallengeUpdated){
+            return new ResponseEntity("Challenge updated successfully...",HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Challenge not updated....",HttpStatus.NOT_FOUND);
+    }
 
+    @DeleteMapping("/challenges/{id}")
+public ResponseEntity<String> deleteChallenge(@PathVariable Long id){
+        boolean isChallengeDeleted=challengeService.deleteChallenge(id);
+        if(isChallengeDeleted){
+            return new ResponseEntity("Challenge deleted successfully...",HttpStatus.OK);
+        }
+        return new ResponseEntity<>("Challenge not deletd....",HttpStatus.NOT_FOUND);
+    }
 
 }
