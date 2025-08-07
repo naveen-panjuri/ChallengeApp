@@ -1,10 +1,9 @@
 
 package com.javarestapi.ChallengeApp;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 
 import java.util.List;
@@ -36,8 +35,8 @@ private ChallengeService challengeService;
      * The path is provided as a parameter to the annotation.
      */
     @GetMapping("/challenges")
-    public List<Challenge> getChallengeList() {
-        return challengeService.challengeList;
+    public ResponseEntity<List<Challenge>> getChallengeList() {
+        return new ResponseEntity<>(challengeService.getChallengeList(),HttpStatus.OK);
     }
 
     /**
@@ -63,12 +62,24 @@ private ChallengeService challengeService;
      */
 
     @PostMapping("/challenges")
-    public String addChallenge(@RequestBody Challenge challenge){
-       boolean isChallengeAdded=  challengeService.challengeList.add(challenge);
+    public ResponseEntity<String> addChallenge(@RequestBody Challenge challenge){
+       boolean isChallengeAdded=  challengeService.addChallenge(challenge);
         if(isChallengeAdded){
-            return "Challenge added successfully...";
+            return new ResponseEntity("Challenge added successfully...",HttpStatus.OK);
         }
-        return "Challenge not added....";
+        return new ResponseEntity<>("Challenge not added....",HttpStatus.NOT_FOUND);
     }
+    @GetMapping("/challenges/{month}")
+    public ResponseEntity<Challenge> getChallenge(@PathVariable String month) {
+
+        Challenge challenge= challengeService.getChallenge(month);
+        if(challenge!=null){
+            return  new ResponseEntity<>(challenge, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(challenge, HttpStatus.NOT_FOUND);
+
+    }
+
+
 
 }
